@@ -9,7 +9,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-@Repository("InmemoryMapTodoRepository")
+@Repository
 @Profile("prod")
 public class InmemoryMapTodoRepository implements ITodorepository {
 
@@ -17,5 +17,11 @@ public class InmemoryMapTodoRepository implements ITodorepository {
 
     public List<Todo> findAll(){
         return new ArrayList<>(todos.values());
+    }
+
+    public Todo save(Integer newTodoId,String todoContent){
+        Todo todo = new Todo(newTodoId,todoContent);
+        todos.put(todo.getId().toString(),todo);
+        return todo;
     }
 }

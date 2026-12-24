@@ -8,16 +8,22 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
-@Repository
+@Repository("InMemoryTododRepository")
 @Profile("dev")
 public class InMemoryTodoRepository implements ITodorepository {
     private List<Todo> todos = new ArrayList<>(Arrays.asList(
-            new Todo("1","Buy groceries"),
-            new Todo("2","Gym"),
-            new Todo("3","Dinner")
+            new Todo(1,"Buy groceries"),
+            new Todo(2,"Gym"),
+            new Todo(3,"Dinner")
     ));
 
     public List<Todo> findAll(){
         return todos;
+    }
+
+    public Todo save(Integer newTodoId,String todoContent){
+        Todo todo = new Todo(newTodoId,todoContent);
+        todos.add(todo);
+        return todo;
     }
 }

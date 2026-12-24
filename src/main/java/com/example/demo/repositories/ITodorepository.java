@@ -6,4 +6,7 @@ import java.util.List;
 
 public interface ITodorepository {
     List<Todo> findAll();
+    Todo save(Integer newTodoId,String todoContent);
+//    void update(String id);
+//    void delete(String id);
 }
