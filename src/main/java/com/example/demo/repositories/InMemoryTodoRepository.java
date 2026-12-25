@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Optional;
 
 @Repository("InMemoryTododRepository")
 @Profile("dev")
@@ -25,5 +26,17 @@ public class InMemoryTodoRepository implements ITodorepository {
         Todo todo = new Todo(newTodoId,todoContent);
         todos.add(todo);
         return todo;
+    }
+
+    public Optional<Todo> deleteById(Integer id){
+        Optional<Todo> todo = todos.stream().filter(item -> item.getId().equals(id)).findFirst();
+        todo.ifPresent(todos::remove);
+        return todo;
+    }
+
+    public Optional<Todo> update(Integer id,String content){
+        Optional<Todo> todoToBeUpdated =  todos.stream().filter(todo -> todo.getId().equals(id)).findFirst();
+       todoToBeUpdated.ifPresent(todo -> todo.setContent(content));
+       return todoToBeUpdated;
     }
 }
